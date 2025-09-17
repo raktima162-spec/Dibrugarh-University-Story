@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Pictures and Links</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        img {
+            max-width: 100%;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        .link-list {
+            margin-top: 20px;
+        }
+        .link-list a {
+            display: block;
+            margin: 5px 0;
+            color: blue;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Upload a Picture</h2>
+        <input type="file" id="imageUpload" accept="image/*">
+        <div id="imagePreview"></div>
+
+        <h2>Add a Link</h2>
+        <input type="text" id="linkInput" placeholder="Enter your link here">
+        <button onclick="addLink()">Add Link</button>
+
+        <div class="link-list" id="linkList"></div>
+    </div>
+
+    <script>
+        // Preview uploaded image
+        const imageUpload = document.getElementById('imageUpload');
+        const imagePreview = document.getElementById('imagePreview');
+
+        imageUpload.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.innerHTML = `<img src="${e.target.result}" alt="Uploaded Image">`;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Add link
+        function addLink() {
+            const linkInput = document.getElementById('linkInput');
+            const linkList = document.getElementById('linkList');
+            const url = linkInput.value.trim();
+            if(url) {
+                const a = document.createElement('a');
+                a.href = url;
+                a.target = "_blank";
+                a.textContent = url;
+                linkList.appendChild(a);
+                linkInput.value = "";
+            } else {
+                alert("Please enter a valid link!");
+            }
+        }
+    </script>
+</body>
+</html>
